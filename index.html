@@ -30,22 +30,22 @@ button{font:inherit;cursor:pointer}
 kbd{font-family:inherit;font-weight:800;border:2px solid currentColor;border-bottom-width:4px;padding:0 6px;border-radius:4px;white-space:nowrap}
 
 /* banner */
-.banner{background:var(--black);color:#fff;font-size:14px;padding:12px max(5vw,16px);text-align:center}
+.banner{background:var(--black);color:#fff;font-size:13px;line-height:1.4;padding:6px max(5vw,16px);text-align:center}
 .banner b{color:var(--red)}
 
 /* nav */
-nav{background:var(--red);color:#fff;padding:14px max(5vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:2px solid rgba(0,0,0,.25)}
+nav{background:var(--red);color:#fff;padding:8px max(5vw,16px);display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;border-bottom:2px solid rgba(0,0,0,.25)}
 nav .logo{font-weight:800;font-stretch:112%;font-size:18px;text-decoration:none;margin-right:auto;overflow-wrap:anywhere}
-nav .by{font-size:14px;border:2px solid #fff;padding:8px 12px;font-weight:600}
+nav .by{font-size:13px;border:2px solid #fff;padding:3px 10px;font-weight:600}
 
 /* hero */
-.hero{background:var(--red);color:#fff}
+.hero{background:var(--red);color:#fff;padding-top:clamp(16px,2.5vw,36px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero .wrap>div:first-child{container-type:inline-size}
-.hero h1{font-size:clamp(40px,14cqi,96px);letter-spacing:-.02em;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,14cqi,96px);letter-spacing:-.02em;margin-bottom:12px}
 .hero h1 span{display:block}
-.tag{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;max-width:24ch;margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;max-width:24ch;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{background:#fff;color:var(--black);font-weight:700;padding:6px 10px;font-size:14px}
 .chip.k{background:var(--black);color:#fff}
 .lead{font-size:17px;max-width:46ch}
@@ -175,7 +175,7 @@ footer b{color:#fff}
 
    <div class="card">
     <div class="hd"><span>Message from this website</span><span>Totally safe, trust me</span></div>
-    <p class="msg" id="msg">I copied this from a website and pasted it into the Run box because it told me to. I am the vulnerability. CVE-2026-PEBKAC</p>
+    <p class="msg" id="msg">powershell -NoProfile -Command "(New-Object -ComObject Wscript.Shell).Popup('I copied a command from a website and pasted it into Run. I am the vulnerability. CVE-2026-PEBKAC',0,'PHP4Conf2Shell4Root2Own',64)"</p>
     <div class="row"><button id="copy" type="button">Click to copy the message</button><span id="status" role="status" aria-live="polite"></span></div>
    </div>
 
@@ -230,7 +230,7 @@ footer b{color:#fff}
 
 <footer class="band">
  <div class="wrap">
-  <p><b>PHP4Conf2Shell4Root2Own</b> is a meme. CVE-2026-PEBKAC is not real and Shrug Security does not exist. The copied text is a joke sentence, not a command: nothing runs.</p>
+  <p><b>PHP4Conf2Shell4Root2Own</b> is a meme. CVE-2026-PEBKAC is not real and Shrug Security does not exist. The copied text is now a real but harmless PowerShell command: it only opens a message box &mdash; no files, no network, nothing else. The next website that tells you to copy, press Win + R and paste won't be this kind.</p>
   <p>The real <a href="https://www.php.net/archive/2026.php">PHP security release</a> is real. With love to <a href="https://www.php2shell.com/">PHP2Shell</a>, <a href="https://java4shell.org/">Java4Shell</a> and <a href="https://nginx2root.com/">NGINX2Root</a>.</p>
  </div>
 </footer>
