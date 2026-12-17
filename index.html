@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP4Conf2Shell4Root2Own</title>
+<meta name="description" content="PHP4Conf2Shell4Root2Own (CVE-2026-PEBKAC): PHP shipped a critical patch today. The one thing it can't fix is you. A meme.">
+<meta property="og:title" content="PHP4Conf2Shell4Root2Own · CVE-2026-PEBKAC">
+<meta property="og:description" content="PHP's critical release can't patch this one. Click to copy the message, press Win + R, paste.">
+<meta property="og:url" content="https://php4conf2shell4root2own.win/">
+<meta name="theme-color" content="#e4002b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e4002b'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-weight='900' font-size='18' fill='%23fff'%3E2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#f1f1f1,#1a1a1a);--red:#e4002b;--black:#0b0b0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:20px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+.scroll{overflow-x:auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:6px solid var(--line);padding-top:28px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+kbd{font-family:inherit;font-weight:800;border:2px solid currentColor;border-bottom-width:4px;padding:0 6px;border-radius:4px;white-space:nowrap}
+
+/* banner */
+.banner{background:var(--black);color:#fff;font-size:14px;padding:12px max(5vw,16px);text-align:center}
+.banner b{color:var(--red)}
+
+/* nav */
+nav{background:var(--red);color:#fff;padding:14px max(5vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:2px solid rgba(0,0,0,.25)}
+nav .logo{font-weight:800;font-stretch:112%;font-size:18px;text-decoration:none;margin-right:auto;overflow-wrap:anywhere}
+nav .by{font-size:14px;border:2px solid #fff;padding:8px 12px;font-weight:600}
+
+/* hero */
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .wrap>div:first-child{container-type:inline-size}
+.hero h1{font-size:clamp(40px,14cqi,96px);letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 span{display:block}
+.tag{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.25;max-width:24ch;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{background:#fff;color:var(--black);font-weight:700;padding:6px 10px;font-size:14px}
+.chip.k{background:var(--black);color:#fff}
+.lead{font-size:17px;max-width:46ch}
+
+.stage{display:grid;gap:16px}
+.keys{width:100%;height:auto;display:block}
+.key{transition:transform .12s}
+.key.down{transform:translateY(10px)}
+.key.glow .top{fill:#fff6d6}
+.card{background:var(--black);color:#f2f2f2;padding:clamp(16px,2.4vw,24px);box-shadow:10px 10px 0 rgba(0,0,0,.28)}
+.card .hd{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#bdbdbd;margin-bottom:12px;flex-wrap:wrap}
+.msg{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(15px,1.6vw,17px);line-height:1.5;user-select:all;-webkit-user-select:all;border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:0 0 16px;max-width:none}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#copy{background:var(--red);color:#fff;border:0;min-height:48px;padding:0 22px;font-weight:800;font-size:17px}
+#copy:hover{filter:brightness(1.08)}
+#status{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.steps li{background:rgba(255,255,255,.14);padding:10px 12px;font-size:15px;line-height:1.3}
+.steps li b{display:block;font-size:13px;opacity:.85;font-weight:600}
+.steps li.on{background:#fff;color:var(--black)}
+.mac{background:none;border:0;color:#fff;text-decoration:underline;padding:10px 0;font-size:14px;justify-self:start;min-height:44px}
+
+/* chain */
+.chainband{background:var(--black);color:#fff}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;font-stretch:112%;font-weight:800;font-size:clamp(22px,3.4vw,40px);line-height:1.1}
+.chain .hop{border:3px solid #fff;padding:8px 14px}
+.chain .hop.you{background:var(--red);border-color:var(--red)}
+.chain .arr{color:var(--red);padding:0 4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}
+.stat{border-left:2px solid #333;padding:4px 20px 8px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .n{font-size:clamp(34px,6vw,76px);white-space:nowrap;font-weight:800;font-stretch:112%;line-height:1;color:var(--red)}
+.stat .l{font-size:15px;color:#d8d8d8;margin-top:8px}
+
+/* poc terminal */
+.term{background:var(--black);color:#e8e8e8;max-width:900px;box-shadow:10px 10px 0 var(--red)}
+.term .bar{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2a2a}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#444}
+.term .bar i:first-child{background:var(--red)}
+.term pre{margin:0;padding:18px;font:clamp(13px,1.5vw,16px)/1.7 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;min-height:17.5em;white-space:pre-wrap}
+.term .ok{color:#7ee787}.term .bad{color:#ff5a72;font-weight:600}.term .dim{color:#8b8b8b}
+#replay{margin-top:22px;background:transparent;color:var(--ink);border:2px solid var(--line);min-height:48px;padding:0 18px;font-weight:700}
+
+/* checklist */
+.check{display:grid;gap:10px;margin:8px 0 20px;max-width:760px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--bg);cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:1px}
+.meter{height:22px;background:var(--bg);max-width:760px}
+.meter i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+#verdict{font-size:clamp(22px,2.6vw,30px);font-weight:800;font-stretch:112%;margin-top:14px}
+
+table{border-collapse:collapse;width:100%;max-width:900px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--grey);vertical-align:top}
+th{border-bottom:3px solid var(--line);font-size:14px}
+td.fix{font-weight:700}
+td.wont{color:var(--red);font-weight:700}
+
+footer{background:var(--black);color:#cfcfcf;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{margin:0}
+footer b{color:#fff}
+
+/* owned overlay */
+#pwn{position:fixed;inset:0;z-index:9;background:var(--red);color:#fff;display:none;place-items:center;padding:24px;text-align:center}
+#pwn.show{display:grid}
+.stamp{display:inline-block;border:8px solid #fff;padding:clamp(18px,3vw,36px) clamp(20px,4vw,56px);transform:rotate(-6deg);animation:slam .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp .big{font-size:clamp(52px,12vw,150px);font-weight:800;font-stretch:112%;line-height:.9;letter-spacing:-.02em}
+.stamp .sub{font-size:clamp(18px,2.4vw,28px);font-weight:700;margin-top:12px}
+#pwn p{margin:36px auto 0;font-size:18px;max-width:36ch}
+#pwnClose{margin-top:20px;background:#fff;color:var(--black);border:0;min-height:52px;padding:0 24px;font-weight:800;font-size:18px}
+@keyframes slam{from{transform:rotate(-6deg) scale(2.4);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.stat:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:600px){
+ .steps{grid-template-columns:minmax(0,1fr)}
+ nav .by{display:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--grey)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--grey)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="banner">PHP shipped a <b>Critical</b> security release today, Thu 17 Dec 2026, 14:00–14:30 UTC. Go patch. This page is not that. This page is worse.</div>
+
+<nav>
+ <a class="logo" href="#top">PHP4Conf2Shell4Root2Own</a>
+ <span class="by">Found by Shrug Security</span>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1><span>PHP4Conf</span><span>2Shell4Root</span><span>2Own</span></h1>
+   <p class="tag">PHP patched the server. Nobody patched you.</p>
+   <div class="chips"><span class="chip k">CVE-2026-PEBKAC</span><span class="chip">CVSS 10.0</span><span class="chip">Non-default human</span><span class="chip">Wormable via group chat</span></div>
+   <p class="lead">The real PHP advisory says the critical issues "require either non-default configuration or uncommon setups." We checked. You are a non-default configuration. No upgrade is scheduled.</p>
+  </div>
+
+  <div class="stage">
+   <svg class="keys" viewBox="0 0 560 230" role="img" aria-label="The Windows key plus the R key">
+    <defs>
+     <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#a9a9a9"/></linearGradient>
+     <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ececec"/></linearGradient>
+    </defs>
+    <ellipse cx="135" cy="212" rx="118" ry="12" fill="rgba(0,0,0,.25)"/>
+    <ellipse cx="425" cy="212" rx="118" ry="12" fill="rgba(0,0,0,.25)"/>
+    <g class="key" id="kWin">
+     <rect x="20" y="22" width="230" height="182" rx="22" fill="url(#side)" stroke="#7d7d7d" stroke-width="2"/>
+     <rect class="top" x="40" y="30" width="190" height="146" rx="16" fill="url(#face)"/>
+     <path d="M48 36 h174" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+     <g fill="#0b0b0b" transform="translate(104 64) skewY(-6)">
+      <rect x="0" y="6" width="28" height="28"/><rect x="32" y="2" width="30" height="32"/>
+      <rect x="0" y="38" width="28" height="28"/><rect x="32" y="38" width="30" height="32"/>
+     </g>
+     <text x="135" y="164" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="18" fill="#6b6b6b">Win</text>
+    </g>
+    <text x="280" y="132" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="64" fill="#fff">+</text>
+    <g class="key" id="kR">
+     <rect x="310" y="22" width="230" height="182" rx="22" fill="url(#side)" stroke="#7d7d7d" stroke-width="2"/>
+     <rect class="top" x="330" y="30" width="190" height="146" rx="16" fill="url(#face)"/>
+     <path d="M338 36 h174" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+     <text x="425" y="140" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="96" fill="#0b0b0b">R</text>
+    </g>
+   </svg>
+
+   <div class="card">
+    <div class="hd"><span>Message from this website</span><span>Totally safe, trust me</span></div>
+    <p class="msg" id="msg">I copied this from a website and pasted it into the Run box because it told me to. I am the vulnerability. CVE-2026-PEBKAC</p>
+    <div class="row"><button id="copy" type="button">Click to copy the message</button><span id="status" role="status" aria-live="polite"></span></div>
+   </div>
+
+   <ol class="steps" id="steps">
+    <li class="on"><b>Step 1</b>Click to copy the message</li>
+    <li><b>Step 2</b>Press <kbd>Win</kbd> + <kbd>R</kbd></li>
+    <li><b>Step 3</b>Paste it in</li>
+   </ol>
+   <button class="mac" id="mac" type="button">No Win key? Just own me</button>
+  </div>
+ </div>
+</header>
+
+<section class="chainband band">
+ <div class="wrap">
+  <div class="chain" id="chain" aria-label="Exploit chain"></div>
+  <div class="stats" id="stats"></div>
+ </div>
+</section>
+
+<section class="band" id="poc">
+ <div class="wrap rule">
+  <h2>Proof of concept</h2>
+  <div class="term">
+   <div class="bar"><i></i><i></i><i></i></div>
+   <pre id="out" aria-live="off"></pre>
+  </div>
+  <button id="replay" type="button">Run it again</button>
+ </div>
+</section>
+
+<section class="band" id="affected" style="background:var(--soft)">
+ <div class="wrap rule">
+  <h2>Am I affected?</h2>
+  <div class="check" id="check"></div>
+  <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+  <div id="verdict" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap rule">
+  <h2>Affected versions</h2>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Component</th><th>Affected</th><th>Fixed in</th></tr></thead>
+    <tbody id="versions"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>PHP4Conf2Shell4Root2Own</b> is a meme. CVE-2026-PEBKAC is not real and Shrug Security does not exist. The copied text is a joke sentence, not a command: nothing runs.</p>
+  <p>The real <a href="https://www.php.net/archive/2026.php">PHP security release</a> is real. With love to <a href="https://www.php2shell.com/">PHP2Shell</a>, <a href="https://java4shell.org/">Java4Shell</a> and <a href="https://nginx2root.com/">NGINX2Root</a>.</p>
+ </div>
+</footer>
+
+<div id="pwn" role="dialog" aria-modal="true" aria-labelledby="pwnT">
+ <div>
+  <div class="stamp"><div class="big" id="pwnT">OWNED</div><div class="sub">by yourself</div></div>
+  <p>A website said "copy this, press Win + R, paste." You did all three. That is the entire attack. The only reason you still have a job is that we put a joke in your clipboard instead of a command.</p>
+  <button id="pwnClose" type="button">I am the vulnerability</button>
+ </div>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const text=$('msg').textContent.trim();
+
+const hops=['PHP','Conf','Shell','Root','Own','You'];
+$('chain').innerHTML=hops.map((h,i)=>`<span class="hop${i===hops.length-1?' you':''}">${h}</span>`).join('<span class="arr" aria-hidden="true">→</span>');
+
+const stats=[
+ ['10.0','CVSS, on the Chair-to-Keyboard Scoring System'],
+ ['3 keys','Win, R, and whatever Ctrl + V feels like'],
+ ['100%','of victims pasted it in themselves'],
+ ['∞','days until the vendor patches you']
+];
+$('stats').innerHTML=stats.map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+const checks=[
+ 'I clicked "copy the message" because a big red website told me to.',
+ 'I pressed Win + R without asking why.',
+ 'I was about to paste it in.',
+ 'I am reading this at work, on a domain-joined laptop.',
+ 'I am about to send this page to the group chat.'
+];
+$('check').innerHTML=checks.map((c,i)=>`<label><input type="checkbox" id="c${i}"> <span>${c}</span></label>`).join('');
+const verdicts=[
+ 'Not affected. Suspicious, but fine.',
+ 'Partially affected. Patch level: mostly human.',
+ 'Affected. Please reboot with coffee.',
+ 'Critical. You are the zero-day.',
+ 'Critical. IT already knows your name.',
+ 'Wormable. Spreading via group chat.'
+];
+const score=()=>{
+ const n=checks.filter((_,i)=>$('c'+i).checked).length;
+ $('bar').style.width=(n/checks.length*100)+'%';
+ $('verdict').textContent=verdicts[n];
+};
+$('check').addEventListener('change',score);
+score();
+
+const versions=[
+ ['Human','All versions','Human 2.0 (not released)','fix'],
+ ['Intern','All versions','After the first incident','fix'],
+ ['Sysadmin','Between 2 and 5 am','Coffee 4.x','fix'],
+ ['Manager','All versions','Won\'t fix','wont'],
+ ['Dad who forwards everything','All versions','Won\'t fix','wont'],
+ ['Cat on keyboard','Not affected','Never follows instructions','fix']
+];
+$('versions').innerHTML=versions.map(([a,b,c,k])=>`<tr><td>${a}</td><td>${b}</td><td class="${k}">${c}</td></tr>`).join('');
+
+const poc=[
+ ['dim','$ ./php4conf2shell4root2own --target you'],
+ ['ok','[+] PHP ........ found (it is always there)'],
+ ['ok','[+] Conf ....... non-default config detected: the human'],
+ ['ok','[+] Shell ...... yes'],
+ ['ok','[+] Root ....... also yes'],
+ ['','[*] Own ........ requires a human. Asking nicely...'],
+ ['','[*] "copy this, press Win + R, paste"'],
+ ['ok','[+] Human copied the text'],
+ ['ok','[+] Human opened the Run box'],
+ ['bad','[!] Owned. uid=0(you) gid=0(chair)']
+];
+let timer;
+const run=()=>{
+ clearTimeout(timer);$('out').textContent='';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let i=0;
+ const step=()=>{
+  if(i>=poc.length)return;
+  const [c,t]=poc[i++];
+  const s=document.createElement('span');if(c)s.className=c;s.textContent=t+'\n';
+  $('out').appendChild(s);
+  if(reduce)step();else timer=setTimeout(step,i===1?700:420);
+ };
+ step();
+};
+$('replay').addEventListener('click',run);
+const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){run();seen.disconnect()}},{threshold:.3});
+seen.observe($('poc'));
+
+const steps=[...$('steps').children];
+const setStep=n=>steps.forEach((s,i)=>s.classList.toggle('on',i===n));
+
+const copyText=async t=>{
+ try{await navigator.clipboard.writeText(t);return true}
+ catch(e){
+  const ta=document.createElement('textarea');
+  ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  ta.remove();return ok;
+ }
+};
+
+const pulse=()=>['kWin','kR'].forEach((id,i)=>setTimeout(()=>{const k=$(id);k.classList.add('down','glow');setTimeout(()=>k.classList.remove('down'),180)},i*220));
+
+const own=()=>{setStep(2);$('pwn').classList.add('show');$('pwnClose').focus()};
+const unown=()=>{$('pwn').classList.remove('show');$('copy').focus()};
+$('pwnClose').addEventListener('click',unown);
+$('mac').addEventListener('click',own);
+
+let copied=false,meta=false,away=false;
+$('copy').addEventListener('click',async()=>{
+ const ok=await copyText(text);
+ copied=true;setStep(1);
+ if(ok){
+  $('copy').textContent='Copied';
+  $('status').innerHTML='Now press <kbd>Win</kbd> + <kbd>R</kbd>, then paste';
+  pulse();
+  setTimeout(()=>$('copy').textContent='Copy again',2500);
+ }else{
+  $('status').textContent='Copy blocked. Select the text, Ctrl + C, then Win + R.';
+ }
+});
+
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('pwn').classList.contains('show'))unown();
+ if(e.key==='Meta'||e.key==='OS'){meta=true;$('kWin').classList.add('down')}
+ if((e.key==='r'||e.key==='R')&&meta){$('kR').classList.add('down');if(copied)away=true}
+});
+addEventListener('keyup',e=>{
+ if(e.key==='Meta'||e.key==='OS'){meta=false;$('kWin').classList.remove('down')}
+ if(e.key==='r'||e.key==='R')$('kR').classList.remove('down');
+});
+// Win + R opens the Windows Run box, which takes focus from the page
+addEventListener('blur',()=>{
+ if(copied&&meta)away=true;
+ meta=false;$('kWin').classList.remove('down');$('kR').classList.remove('down');
+});
+addEventListener('focus',()=>{if(away){away=false;own()}});
+}
+</script>
+</body>
+</html>
